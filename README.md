@@ -9,7 +9,7 @@ components.
 - **Layer 2, interaction primitives**: dialogs and sheets, keyboard tables with
   `?` help, undo, drag gestures, selection, swipes, phone navigation, lock,
   suggestions under a field (`suggest.js`), the bar of group actions
-  (`selbar.js`).
+  (`selbar.js`), a day field with its month calendar (`datefield.js`).
   Same behaviour everywhere, no imposed look.
 - **Layer 3, tokens**: `web/css/base.css` — Rosé Pine (main / Dawn), roles
   (`--bg`, `--text`, `--accent`…) and scales (`--r-*`, `--fs-*`…). Kit
