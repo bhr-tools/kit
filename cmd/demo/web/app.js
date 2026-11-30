@@ -6,6 +6,7 @@ import { createUndo } from '/kit/js/undo.js';
 import { sortable } from '/kit/js/drag.js';
 import { createSelection } from '/kit/js/select.js';
 import { tabBar } from '/kit/js/tabbar.js';
+import { attachSuggest } from '/kit/js/suggest.js';
 import { createLock } from '/kit/js/lock.js';
 
 const $ = (id) => document.getElementById(id);
@@ -79,7 +80,15 @@ async function edit() {
 }
 
 async function add() {
-  const title = await promptDialog('New item', { placeholder: 'Title' });
+  const asked = promptDialog('New item', { placeholder: 'Title' });
+  // The titles already used are suggested while typing.
+  const suggest = attachSuggest(document.querySelector('.modal input'), {
+    values: () => [...new Set(state.items.map((i) => i.title))],
+    title: (typed) => (typed ? 'Matching titles' : 'Titles'),
+    newLabel: (typed) => `New title “${typed}”`,
+  });
+  const title = await asked;
+  suggest.destroy();
   if (!title) return;
   state.items.push({ key: `k${Date.now()}`, title, folder: state.folder });
   render();
