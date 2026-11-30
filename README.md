@@ -8,7 +8,8 @@ components.
   migrations, attachments, offline sync, DOM helpers.
 - **Layer 2, interaction primitives**: dialogs and sheets, keyboard tables with
   `?` help, undo, drag gestures, selection, swipes, phone navigation, lock,
-  suggestions under a field (`suggest.js`).
+  suggestions under a field (`suggest.js`), the bar of group actions
+  (`selbar.js`).
   Same behaviour everywhere, no imposed look.
 - **Layer 3, tokens**: `web/css/base.css` — Rosé Pine (main / Dawn), roles
   (`--bg`, `--text`, `--accent`…) and scales (`--r-*`, `--fs-*`…). Kit

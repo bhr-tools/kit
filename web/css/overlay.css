@@ -276,3 +276,61 @@
 .suggest-item.current { color: var(--accent); }
 .suggest-item.new { color: var(--text-muted); font-style: italic; }
 .suggest-empty { padding: 10px; color: var(--text-dim); font-size: var(--fs-sm); font-style: italic; text-align: center; }
+
+/* ==========================================================================
+   Bar of group actions (js/selbar.js)
+   ========================================================================== */
+
+.selection-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-sm);
+  transform: translateX(-50%);
+  animation: selection-in 0.18s ease-out;
+}
+.selection-bar[hidden] { display: none; }
+@keyframes selection-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+.selection-count { margin-right: 6px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.selection-actions { display: flex; gap: 2px; }
+.selection-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  white-space: nowrap;
+}
+.selection-action:hover:not(:disabled), .selection-action.is-open { background: var(--surface-hover); }
+.selection-action.danger { color: var(--danger); }
+.selection-action:disabled { opacity: 0.4; cursor: default; }
+.selection-close { margin-left: 2px; }
+body.has-modal .selection-bar { display: none; }
+@media (max-width: 768px) {
+  .selection-bar {
+    left: 12px;
+    right: 12px;
+    bottom: calc(var(--tabbar-h, 0px) + 12px + env(safe-area-inset-bottom));
+    max-width: none;
+    border-radius: 16px;
+    transform: none;
+  }
+  @keyframes selection-in { from { opacity: 0; transform: translateY(12px); } }
+  .selection-count { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .selection-action { height: 40px; }
+  .selection-action:has(.icon) { width: 40px; justify-content: center; padding: 0; }
+  .selection-action:has(.icon) .selection-label { display: none; }
+  body.selecting .toast { bottom: calc(var(--tabbar-h, 0px) + 76px + env(safe-area-inset-bottom)); }
+}

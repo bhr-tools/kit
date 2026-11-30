@@ -7,6 +7,7 @@ import { sortable } from '/kit/js/drag.js';
 import { createSelection } from '/kit/js/select.js';
 import { tabBar } from '/kit/js/tabbar.js';
 import { attachSuggest } from '/kit/js/suggest.js';
+import { selectionBar } from '/kit/js/selbar.js';
 import { createLock } from '/kit/js/lock.js';
 
 const $ = (id) => document.getElementById(id);
@@ -18,6 +19,14 @@ const state = {
 const folders = ['Inbox', 'Archive'];
 const undo = createUndo({ toast });
 const selection = createSelection({ onChange: () => render() });
+// While rows are selected: their group actions at the bottom.
+const selbar = selectionBar({
+  actions: [
+    { label: 'Archive', hint: 'm', run: () => move(selection.keys, 'Archive') },
+    { label: 'Delete', hint: 'd', danger: true, run: () => remove(selection.keys) },
+  ],
+  onClear: () => selection.clear(),
+});
 
 const visible = () => state.items.filter((i) => i.folder === state.folder);
 const current = () => visible()[state.cursor];
@@ -35,6 +44,7 @@ function render() {
     onclick: (e) => { if (!selection.click(e, item.key, visible().map((x) => x.key))) { state.cursor = i; render(); } },
     oncontextmenu: (e) => openContextMenu(e, [{ label: 'Delete', danger: true, run: () => remove([item.key]) }]),
   }, item.title)));
+  selbar.update(selection.size);
   $('title').textContent = state.folder;
   bar.setActive(state.folder);
   bar.setBadge('Archive', state.items.filter((i) => i.folder === 'Archive').length);
