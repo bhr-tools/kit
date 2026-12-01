@@ -66,7 +66,7 @@ Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
 | D11 | 12-01 | Dates and times: kit `dateField` / `monthCalendar` + `timeField`, never a native input. Minimal: no Today / Next week shortcuts. Time: GetDone optional, Focus and Calendar required. A field about the past (search, log) takes `past: true` | datefield.js v0.1.21 | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
 | D12 | 12-01 | A scrollbar appearing never moves a header or its buttons: `scrollbar-gutter: stable` on the element that scrolls (`html` when the page scrolls) | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D13 | 12-01 | Bars and gauges have rounded ends (same radius both sides), never a square start (Inventory: square on purpose) | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ |
-| D14 | 12-01 | Expanding one card of a row expands the whole row (no half-empty row) | – | – | ✓ | – | – | – | – | – | – |
+| D14 | 12-01 | Expanding one card of a row expands the whole row (no half-empty row), with one button under the row, never one per card (a phone, one card per row, keeps it in the card) | – | – | ✓ | – | – | – | – | – | – |
 | D15 | 12-01 | No leftover of the old Assistant (connect flow, "Connected apps", read tokens, texts, icons) | – | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D16 | 12-01 | Nothing overflows: a label never leaves its column or overlaps a grid, a title in a fixed box is clamped to whole lines, a table never makes a phone page wider than the screen (ellipsis, `min-width: 0`) | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D17 | 12-01 | A named thing (project) gets the next colour of the kit palette at creation, stored, and keeps it wherever it is drawn (mixed with `--text` on Dawn when it carries meaning) | palette (Go) | – | ✓ | ✓ | – | – | – | – | – |
