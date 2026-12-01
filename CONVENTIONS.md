@@ -74,6 +74,7 @@ Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
 | D19 | 12-01 | An app whose phone tab bar is not the kit's height sets `--tabbar-h` (toasts, selection bar, `+` sit above it) | base.css | ? | ? | ✓ | ? | ? | ? | ✓ | – |
 | D20 | 12-01 | Keyboard hints ("Press a to add…") are not shown on phones | – | ? | ? | ? | ? | ? | ✗ | ? | – |
 | D21 | 12-01 | Tests never depend on today's date or weekday (fixed clock or relative dates); AZERTY keys in Playwright are sent as `KeyboardEvent` through `page.evaluate` | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D22 | 12-01 | Everything in a dialog footer is centred vertically: a status or a count beside the buttons sits on their middle line, not at the top | overlay.css v0.1.24 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Open questions for Ben (2026-12-01)
 
