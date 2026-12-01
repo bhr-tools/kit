@@ -58,7 +58,7 @@ test('help groups keep table order and skip hidden bindings', () => {
   const groups = helpGroups(table);
   assert.deepEqual(groups.map((g) => g.group), ['Move', 'Accounts']);
   assert.deepEqual(groups[0].rows[0], { label: 'Next', keys: ['j', '↓'] });
-  assert.deepEqual(groups[1].rows[0].keys, ['&–ç']);
+  assert.deepEqual(groups[1].rows[0].keys, ['& é " \' ( - è _ ç']);
   assert.ok(!groups.flatMap((g) => g.rows).some((r) => r.label === 'Hidden'));
 });
 
@@ -81,6 +81,6 @@ test('a digit key fires on its AZERTY key, shown as AZERTY', () => {
   m.feed('2').binding.run();
   assert.equal(n, 2);
   assert.equal(displayKey('2'), 'é');
-  assert.equal(displayKey('1–5'), '&–(');
+  assert.equal(displayKey('1–5'), '& é " \' (');
   assert.equal(displayKey('C-1'), 'Ctrl+1');
 });

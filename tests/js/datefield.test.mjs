@@ -36,3 +36,17 @@ test('typed times', async () => {
   assert.equal(clockText(null), '');
   assert.equal(durationLabel(105), '1h45');
 });
+
+test('weekdays and past days', () => {
+  // 2026-11-30 is a Monday.
+  assert.equal(parseDay('fri', today), '2026-12-04');
+  assert.equal(parseDay('vendredi', today), '2026-12-04');
+  assert.equal(parseDay('monday', today), '2026-12-07');
+  assert.equal(parseDay('fri', today, { past: true }), '2026-11-27');
+  assert.equal(parseDay('hier', today), '2026-11-29');
+  assert.equal(parseDay('22/10', today), '2027-10-22');
+  assert.equal(parseDay('22/10', today, { past: true }), '2026-10-22');
+  assert.equal(parseDay('Thu 22 Oct', today, { past: true }), '2026-10-22');
+  assert.equal(parseDay('mar', today), '2026-12-01'); // mardi
+  assert.equal(parseDay('mars', today), null); // a month, not a day
+});

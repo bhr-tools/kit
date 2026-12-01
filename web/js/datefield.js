@@ -28,18 +28,32 @@ export function dayText(day, today = iso(new Date())) {
   return day.slice(0, 4) === today.slice(0, 4) ? text : `${text} ${day.slice(0, 4)}`;
 }
 
+const WEEKDAYS_FR = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
+
 /**
  * Reads a typed day: ISO, d/m or d/m/y (also with - or .), "today",
- * "tomorrow", "+N" days, or what dayText writes. A day without a year is the
- * next one to come. Returns an ISO day, or null when it is not a day.
+ * "tomorrow", "+N" days, a weekday ("fri", "vendredi"), or what dayText
+ * writes. A day without a year, or a weekday, is the next one to come — or,
+ * with `past`, the last one gone (for fields about the past: searches, logs).
+ * Returns an ISO day, or null when it is not a day.
  */
-export function parseDay(text, today = iso(new Date())) {
+export function parseDay(text, today = iso(new Date()), { past = false } = {}) {
   const t = text.trim().toLowerCase();
   if (!t) return null;
   const base = fromIso(today);
   const add = (n) => { const d = new Date(base); d.setDate(d.getDate() + n); return iso(d); };
   if (t === 'today' || t === "aujourd'hui") return today;
   if (t === 'tomorrow' || t === 'demain') return add(1);
+  if (t === 'yesterday' || t === 'hier') return add(-1);
+  const w = t.replace(/\.$/, '');
+  if (/^[a-z]{3,}$/.test(w)) {
+    let k = WEEKDAYS.findIndex((name, i) => w.slice(0, 3) === name.toLowerCase() && ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][i].startsWith(w));
+    if (k < 0) k = WEEKDAYS_FR.findIndex((name, i) => w.slice(0, 3) === name && ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][i].startsWith(w));
+    if (k >= 0) {
+      const ahead = (k - base.getDay() + 7) % 7 || 7;
+      return past ? add(ahead - 7) : add(ahead);
+    }
+  }
   let m = t.match(/^\+(\d{1,3})$/);
   if (m) return add(Number(m[1]));
   m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
@@ -60,17 +74,20 @@ export function parseDay(text, today = iso(new Date())) {
   }
   if (year === null) {
     year = base.getFullYear();
-    if (iso(new Date(year, month - 1, day)) < today) year++;
+    const candidate = iso(new Date(year, month - 1, day));
+    if (!past && candidate < today) year++;
+    if (past && candidate > today) year--;
   }
   return valid(year, month, day) ? iso(new Date(year, month - 1, day)) : null;
 }
 
 /**
- * dateField({ value, onChange, optional, placeholder, label }) → { el, input,
- * value }. Typing is read on Enter or when the field is left; ↑ / ↓ move by a
- * day. `optional` lets the field be emptied ("Clear" in the calendar).
+ * dateField({ value, onChange, optional, past, placeholder, label, disabled })
+ * → { el, input, value }. Typing is read on Enter or when the field is left;
+ * ↑ / ↓ move by a day. `optional` lets the field be emptied ("Clear" in the
+ * calendar); `past` reads a day typed without its year as the last one gone.
  */
-export function dateField({ value = '', onChange, optional = true, placeholder = 'No date', label = 'Day', disabled = false } = {}) {
+export function dateField({ value = '', onChange, optional = true, past = false, placeholder = 'No date', label = 'Day', disabled = false } = {}) {
   let day = value || '';
   const input = h('input', { class: 'input date-input', value: dayText(day), placeholder, disabled, autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': label } });
   const set = (next, notify = true) => {
@@ -81,8 +98,11 @@ export function dateField({ value = '', onChange, optional = true, placeholder =
     if (changed && notify) onChange?.(day);
   };
   const commit = () => {
+    // The text shown is not read again: "Thu 22 Oct" (this year, no year
+    // written) would become next year's.
+    if (input.value === dayText(day)) return;
     if (!input.value.trim()) return optional ? set('') : set(day);
-    const parsed = parseDay(input.value);
+    const parsed = parseDay(input.value, iso(new Date()), { past });
     if (parsed) set(parsed);
     else input.classList.add('invalid');
   };
@@ -136,7 +156,7 @@ export function monthCalendar(selected, onPick, optional = true) {
       const day = iso(d);
       cells.push(h('button', {
         type: 'button',
-        class: ['cal-day', d.getMonth() !== month && 'outside', day === today && 'today', day === selected && 'selected'],
+        class: ['cal-day', d.getMonth() !== month && 'outside', day === today && d.getMonth() === month && 'today', day === selected && 'selected'],
         attrs: { 'aria-label': dayText(day, today), 'aria-pressed': String(day === selected) },
         onclick: () => onPick(day),
       }, String(d.getDate())));
