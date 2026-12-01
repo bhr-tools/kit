@@ -85,34 +85,11 @@ Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
 - Inventory: "+ Add" is a tab of the phone bar, not a round + (D18).
 - Phone: a sheet (date calendar, menus) closes with an × at its top and a tap outside; a page without a footer (help, settings) has Back at the top plus swipe-back. Keep, or a bottom bar everywhere (D7)?
 
-## Pending: round 2 of the 2026-12-01 batch (stopped by quota)
+## Pending after the 2026-12-01 batch
 
-Round 1 is committed and pushed in every app. Round 2 (bump to kit v0.1.22,
-drop workarounds, cross-app checklist) was cut off midway: each app has
-**uncommitted, untested** changes (`git status` / `git diff -- . ':!vendor'`).
-To finish, one session per app (or one agent each), in the app's repo:
-
-1. Read the diff and keep what is right. The kit bump (go.mod, vendor) is done.
-2. Section 1 of the brief: delete the app's own `.fab` CSS and toast offsets
-   (keep `<button class="fab">`); delete time-list overrides (the list is
-   `position: fixed` now); check every dialog with a footer still has a
-   Cancel/Done (no × any more); `.suggest*` → `.kit-suggest*`; kit
-   `trash`/`select` icons instead of copies; square apps set `--r-sheet: 0`.
-3. Checklist, grep and fix: `dateField(` about the past → `past: true` (Mail:
-   remove the blur workaround and the "back a year" code); digits typed by
-   hand → `displayKey`; form buttons in `footer:`; `scrollbar-gutter: stable`
-   on scrolling containers; ellipsis / line-clamp; `--tabbar-h` if the tab bar
-   is not 54px; keyboard hints hidden on phones; click-outside closing a
-   picker on its opening click; Enter-closes-dialog ignoring
-   `.date-input`/`.time-input`; tests independent of the date; `api/connect`,
-   `Connected apps`, `redirect_uri`.
-4. Go/JS/e2e tests, before/after screenshots (`~/Dev/Harmonisation/tools/`),
-   signed commit, push. Then fill the D18–D20 boxes above (? → ✓/✗).
-
-Where each app had stopped: Calendar about to hide the Tab hint on phones;
-Focus adding the kit `.fab` in the month pane; GetDone merging icons; Meals
-about to run tests; Project, Inventory, CV, Mail barely started.
-
-After all apps: `nix flake update` of the app inputs in Nixos-Server (commit
-Ben's pending changes there first or ask him), and Ben rebuilds. Round 1 is
-**not deployed yet** either.
+Round 2 is committed in every app on kit v0.1.23 (Go, JS and e2e tests green)
+and deployed through the flake, but it was not reviewed on screen and its
+reports were never merged. The next pass on an app: before/after screenshots
+of the views it changed (`~/Dev/Harmonisation/tools/`), then fill the D18–D20
+boxes above (? → ✓/✗). Focus's e2e month-move step is flaky (the project menu
+sometimes still covers "Move").
