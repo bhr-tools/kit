@@ -285,8 +285,14 @@ export function timeField({ value = null, onChange, onInput, optional = false, a
     list.style.top = `${up ? r.top - 4 - list.offsetHeight : r.bottom + 4}px`;
     list.style.left = `${Math.max(8, Math.min(r.left, vw - list.offsetWidth - 8))}px`;
   };
-  // The list stays against the field: scrolling anything else closes it.
-  const onScroll = (e) => { if (e.target !== list) close(); };
+  // The list stays against the field: it follows it when something scrolls
+  // (focusing the field may scroll its dialog), and closes once it is gone.
+  const onScroll = (e) => {
+    if (e.target === list) return;
+    const r = input.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > (window.visualViewport?.height ?? window.innerHeight)) close();
+    else place();
+  };
   const close = () => {
     list.hidden = true;
     active = -1;
