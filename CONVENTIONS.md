@@ -49,22 +49,38 @@ decision with ✗ boxes rather than leaving it unknown.
 
 ## Decisions
 
+Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
+
 | # | Date | Decision | Kit | GetDone | Project | Focus | Calendar | Mail | Meals | Inventory | CV |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| D1 | 11-25 | `u` = undo (stack of 50, pushed before the server answers) | undo.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D1 | 11-25 | `u` = undo (stack of 50, pushed before the server answers); deleting something undoable asks no confirmation | undo.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D2 | 11-25 | Keys in kit tables, `?` help generated, `/` search, Esc clears | keys.js, help.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D3 | 11-25 | No shortcut that exists in a single app (h/l in Meals was removed) | – | ? | ? | ? | ? | ? | ? | ? | ? |
+| D3 | 11-25 | No shortcut that exists in a single app (open questions for Ben below) | – | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
 | D4 | 11-25 | Dark = Rosé Pine main, light = Dawn; accent pine (light) / foam (dark) | base.css | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D5 | 11-23 | Interface and code in English; editing in modal dialogs (Esc closes), never panels unfolding in a list | overlay.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline) | sortable, dropgaps.js | ✓ | ? | – | – | ✓ | ✓ | ? | ✓ |
-| D7 | 11-26 | One exit, at the bottom; phone: Cancel / main action in a bar at the bottom, `+` round bottom right, no gesture duplicating a tap | overlay.js, tabbar.js | ✓ | ? | ? | ✓ | ✓ | ✓ | ✓ | – |
-| D8 | 11-25 | Phone: tab bar + pushed pages + swipe-back, full-screen editing | tabbar.js, overlay.js | ✓ | ? | ? | ✓ | ✓ | ✓ | ✓ | – |
-| D9 | 11-12 | Group edits: Space / Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited | select.js, selbar.js | ✓ | ? | ✗ month | ? | ✓ | ? | ? | – |
-| D10 | 12-01 | Digit keys are the AZERTY keys without Shift (`&` `é` `"` `'`), and the help shows them so. Declare `keys: ['1']` or `digit: true`, the kit matches `&` and displays `&` | keymap.js v0.1.20 | ✗ | ✗ | ✗ | ? | ✗ | ✗ | ✗ | ✗ |
-| D11 | 12-01 | Dates and times: kit `dateField` / `monthCalendar` + `timeField`, never a native date/time input. Minimal: no Today / Tomorrow / Next week shortcuts (typing covers them). Time where it matters: GetDone optional, Focus and Calendar required | datefield.js v0.1.20 | ✗ | ✓ | ✗ | ✗ | – | ? | ? | ? |
-| D12 | 12-01 | A scrollbar appearing never moves a fixed header or its buttons: `scrollbar-gutter: stable` on the element that scrolls | – | ? | ✗ | ? | ? | ? | ? | ? | ? |
-| D13 | 12-01 | Bars and gauges have rounded ends (same radius both sides), never a square start | – | ? | ✗ | ? | ? | ? | ? | – | ? |
-| D14 | 12-01 | Expanding one card of a row expands the whole row (no half-empty row) | – | ? | ✗ | ? | ? | ? | ? | ? | ? |
-| D15 | 12-01 | No leftover of the old Assistant (connect flow, "Connected apps", tokens, texts) | – | ✗ | – | ✗ | ? | ? | ? | ? | ? |
-| D16 | 12-01 | A label never overflows its column or overlaps the grid (truncate with ellipsis or move it inside) | – | ? | ✗ | ? | ? | ? | ? | ? | ? |
-| D17 | 12-01 | A named thing (project) gets the next colour of the kit palette at creation, stored, and keeps it wherever it is drawn | palette (Go) v0.1.20 | – | ✗ | ✓ | – | – | – | – | – |
+| D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline) | sortable, dropgaps.js | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
+| D7 | 11-26 | One exit, at the bottom: a dialog with a footer (Cancel / Done) has no × nor Back at the top (kit, desktop and phone); a form's buttons go in the kit `footer`, not in its body; phone: no gesture duplicating a tap | overlay.js v0.1.22 | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ top actions | ✓ | ✓ |
+| D8 | 11-25 | Phone: tab bar + pushed pages + swipe-back, full-screen editing | tabbar.js, overlay.js | ✓ | ✗ project page | ✓ | ✓ | ✓ | ✓ | ✓ | – |
+| D9 | 11-12 | Group edits: Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited | select.js, selbar.js | ✓ | ✗ steps | ✓ | – | ✓ | ✗ | ✓ | ✓ |
+| D10 | 12-01 | Digit keys are the AZERTY keys without Shift; declare `keys: ['1']` or `digit: true`, the kit matches `&` and shows `&` (ranges written out). Titles and hints use `displayKey`, never a digit typed by hand | keymap.js v0.1.21 | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |
+| D11 | 12-01 | Dates and times: kit `dateField` / `monthCalendar` + `timeField`, never a native input. Minimal: no Today / Next week shortcuts. Time: GetDone optional, Focus and Calendar required. A field about the past (search, log) takes `past: true` | datefield.js v0.1.21 | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| D12 | 12-01 | A scrollbar appearing never moves a header or its buttons: `scrollbar-gutter: stable` on the element that scrolls (`html` when the page scrolls) | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D13 | 12-01 | Bars and gauges have rounded ends (same radius both sides), never a square start (Inventory: square on purpose) | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ |
+| D14 | 12-01 | Expanding one card of a row expands the whole row (no half-empty row) | – | – | ✓ | – | – | – | – | – | – |
+| D15 | 12-01 | No leftover of the old Assistant (connect flow, "Connected apps", read tokens, texts, icons) | – | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D16 | 12-01 | Nothing overflows: a label never leaves its column or overlaps a grid, a title in a fixed box is clamped to whole lines, a table never makes a phone page wider than the screen (ellipsis, `min-width: 0`) | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D17 | 12-01 | A named thing (project) gets the next colour of the kit palette at creation, stored, and keeps it wherever it is drawn (mixed with `--text` on Dawn when it carries meaning) | palette (Go) | – | ✓ | ✓ | – | – | – | – | – |
+| D18 | 12-01 | Phone: the main "add" of a view is the kit's round `.fab` (bottom right, above the tab bar); toasts leave it free | nav.css v0.1.22 | ✗ own copy | ? | ✗ own copy | ✗ own copy | ? | ✗ own copy | ✗ tab (Ben) | – |
+| D19 | 12-01 | An app whose phone tab bar is not the kit's height sets `--tabbar-h` (toasts, selection bar, `+` sit above it) | base.css | ? | ? | ✓ | ? | ? | ? | ✓ | – |
+| D20 | 12-01 | Keyboard hints ("Press a to add…") are not shown on phones | – | ? | ? | ? | ? | ? | ✗ | ? | – |
+| D21 | 12-01 | Tests never depend on today's date or weekday (fixed clock or relative dates); AZERTY keys in Playwright are sent as `KeyboardEvent` through `page.evaluate` | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+## Open questions for Ben (2026-12-01)
+
+- "New": `a` (GetDone, Meals, Calendar, Inventory) or `n` (CV, Project, Focus)?
+- Move a selected thing: `J` / `K` everywhere (CV uses Alt+j / Alt+k)?
+- Calendar's own keys: `g` (go to a date; `gg` is "top" elsewhere), `y` / `p`, `d` / `w` / `m` views. Project's: `z`, `,`, `E`. GetDone: add `x` as Space for select, as elsewhere?
+- Project on phones: open a project as a pushed page with swipe-back (D8)? Group selection of steps (D9; Space is "Done" there)?
+- Meals: group selection on Recipes / Shopping (D9; Space ticks an item)? Validate / Done at the top of the phone header (D7)?
+- Inventory: "+ Add" is a tab of the phone bar, not a round + (D18).
+- Phone: a sheet (date calendar, menus) closes with an × at its top and a tap outside; a page without a footer (help, settings) has Back at the top plus swipe-back. Keep, or a bottom bar everywhere (D7)?
