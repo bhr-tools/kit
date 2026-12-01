@@ -24,3 +24,15 @@ test('what dayText writes reads back', () => {
   assert.equal(dayText('2027-01-15', today), 'Fri 15 Jan 2027');
   for (const d of ['2026-12-28', '2027-01-15', '2028-02-29']) assert.equal(parseDay(dayText(d, today), today), d);
 });
+
+test('typed times', async () => {
+  const { parseTime, clockText, durationLabel } = await import('../../web/js/datefield.js');
+  assert.equal(parseTime('9'), 540);
+  assert.equal(parseTime('9h30'), 570);
+  assert.equal(parseTime('930'), 570);
+  assert.equal(parseTime('2pm'), 840);
+  assert.equal(parseTime('25'), null);
+  assert.equal(clockText(1500), '01:00');
+  assert.equal(clockText(null), '');
+  assert.equal(durationLabel(105), '1h45');
+});

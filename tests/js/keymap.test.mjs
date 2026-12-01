@@ -58,7 +58,7 @@ test('help groups keep table order and skip hidden bindings', () => {
   const groups = helpGroups(table);
   assert.deepEqual(groups.map((g) => g.group), ['Move', 'Accounts']);
   assert.deepEqual(groups[0].rows[0], { label: 'Next', keys: ['j', '↓'] });
-  assert.deepEqual(groups[1].rows[0].keys, ['1–9']);
+  assert.deepEqual(groups[1].rows[0].keys, ['&–ç']);
   assert.ok(!groups.flatMap((g) => g.rows).some((r) => r.label === 'Hidden'));
 });
 
@@ -70,5 +70,17 @@ test('bindings without run are only documented', () => {
 
 test('helpKeys replace the keys shown', () => {
   const t = [{ digit: true, helpKeys: ['1', '2', '3'], label: 'Priority', run() {} }];
-  assert.deepEqual(helpGroups(t)[0].rows[0].keys, ['1', '2', '3']);
+  assert.deepEqual(helpGroups(t)[0].rows[0].keys, ['&', 'é', '"']);
+});
+
+test('a digit key fires on its AZERTY key, shown as AZERTY', () => {
+  let n = 0;
+  const t = [{ keys: ['2'], label: 'Second view', run() { n++; } }];
+  const m = createMatcher(() => t);
+  m.feed('é').binding.run();
+  m.feed('2').binding.run();
+  assert.equal(n, 2);
+  assert.equal(displayKey('2'), 'é');
+  assert.equal(displayKey('1–5'), '&–(');
+  assert.equal(displayKey('C-1'), 'Ctrl+1');
 });

@@ -2,6 +2,13 @@
 // that reads "Mon 28 Dec 2026" and accepts typing ("28/12", "2026-12-28",
 // "today", "tomorrow", "+3"), and a button opening a month calendar in a
 // popover (a sheet on phones). The value is an ISO day, or '' when empty.
+//
+// timeField is its companion for a time of day ("14:30", typed "9h30", "930",
+// "2pm", or picked in a list of quarter hours). Put one next to the other for
+// a date and time; never a native <input type=date|time> (they follow the
+// browser's locale and look different everywhere).
+//
+// Both stay minimal: no shortcut days (Today, Next week…), typing covers them.
 
 import { h, icon } from './dom.js';
 
@@ -63,9 +70,9 @@ export function parseDay(text, today = iso(new Date())) {
  * value }. Typing is read on Enter or when the field is left; ↑ / ↓ move by a
  * day. `optional` lets the field be emptied ("Clear" in the calendar).
  */
-export function dateField({ value = '', onChange, optional = true, placeholder = 'No date', label = 'Day' } = {}) {
+export function dateField({ value = '', onChange, optional = true, placeholder = 'No date', label = 'Day', disabled = false } = {}) {
   let day = value || '';
-  const input = h('input', { class: 'input date-input', value: dayText(day), placeholder, autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': label } });
+  const input = h('input', { class: 'input date-input', value: dayText(day), placeholder, disabled, autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': label } });
   const set = (next, notify = true) => {
     const changed = next !== day;
     day = next;
@@ -89,8 +96,9 @@ export function dateField({ value = '', onChange, optional = true, placeholder =
     }
   });
   input.addEventListener('blur', commit);
+  input.addEventListener('focus', () => input.select());
   const button = h('button', {
-    type: 'button', class: 'icon-button date-button', title: 'Pick a day', attrs: { 'aria-label': 'Pick a day' },
+    type: 'button', class: 'icon-button date-button', title: 'Pick a day', disabled, attrs: { 'aria-label': 'Pick a day' },
     // overlay.js needs a browser: loaded on first use, so parseDay runs in Node.
     onclick: async () => {
       const { openPopover, closePopover } = await import('./overlay.js');
@@ -144,7 +152,143 @@ export function monthCalendar(selected, onPick, optional = true) {
         h('button', { type: 'button', class: 'icon-button', title: 'Previous month', attrs: { 'aria-label': 'Previous month' }, onclick: () => shift(-1) }, icon('chevronLeft')),
         h('button', { type: 'button', class: 'icon-button', title: 'Next month', attrs: { 'aria-label': 'Next month' }, onclick: () => shift(1) }, icon('chevronRight')))),
     grid,
-    h('div', { class: 'cal-foot' },
-      optional ? h('button', { type: 'button', class: 'button', onclick: () => onPick('') }, 'Clear') : h('span'),
-      h('button', { type: 'button', class: 'button', onclick: () => onPick(today) }, 'Today')));
+    optional ? h('div', { class: 'cal-foot' }, h('button', { type: 'button', class: 'button', onclick: () => onPick('') }, 'Clear')) : null);
+}
+
+// ---------------------------------------------------------------------------
+// Time of day (Calendar's field)
+// ---------------------------------------------------------------------------
+
+const STEP = 15;
+
+/** "14:30" for minutes after midnight (past midnight wraps). */
+export function clockText(minutes) {
+  if (minutes === null || minutes === undefined) return '';
+  const m = ((minutes % 1440) + 1440) % 1440;
+  return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+}
+
+/** "45 min", "1h", "1h45", "1 d 2h". */
+export function durationLabel(minutes) {
+  if (minutes < 60) return `${minutes} min`;
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor((minutes % 1440) / 60);
+  const rest = minutes % 60;
+  const time = hours || rest ? `${hours}h${rest ? pad(rest) : ''}` : '';
+  return days ? `${days} d${time ? ` ${time}` : ''}` : time;
+}
+
+/** Minutes after midnight of a typed time ("9", "9h", "930", "9:30", "2pm"), or null. */
+export function parseTime(text) {
+  const m = /^(\d{1,2})(?:[:h.]?(\d{2})?)?\s*(am|pm)?$/i.exec(String(text).trim());
+  if (!m) return null;
+  let hour = Number(m[1]);
+  const min = Number(m[2] || 0);
+  const suffix = (m[3] || '').toLowerCase();
+  if (suffix === 'pm' && hour < 12) hour += 12;
+  if (suffix === 'am' && hour === 12) hour = 0;
+  return hour <= 23 && min <= 59 ? hour * 60 + min : null;
+}
+
+/**
+ * timeField({ value, onChange, optional, after, placeholder, label, disabled })
+ * → { el, input, value }. The value is minutes after midnight, or null when
+ * `optional` and empty. Focusing it lists the quarter hours; ↑ / ↓ walk
+ * through them, Enter or a click picks one, typing works too. With `after`, a
+ * function returning a start in minutes, the list starts there and shows
+ * durations ("10:00 · 1h45"): picks past midnight are returned as ≥ 1440.
+ */
+export function timeField({ value = null, onChange, optional = false, after = null, placeholder = 'No time', label = 'Time', disabled = false } = {}) {
+  let minutes = value ?? (optional ? null : 9 * 60);
+  const input = h('input', {
+    class: 'input time-input', value: clockText(minutes), placeholder: optional ? placeholder : '', disabled,
+    autocomplete: 'off', spellcheck: false, inputMode: 'numeric', attrs: { 'aria-label': label },
+  });
+  const list = h('div', { class: 'time-list', hidden: true });
+  let items = [];
+  let active = -1;
+
+  const set = (m, notify = true) => {
+    const changed = m !== minutes;
+    minutes = m;
+    input.value = clockText(m);
+    input.classList.remove('invalid');
+    if (changed && notify) onChange?.(m);
+  };
+  const options = () => {
+    const from = after?.();
+    if (from == null) return Array.from({ length: 1440 / STEP }, (_, i) => ({ minutes: i * STEP, label: clockText(i * STEP) }));
+    const first = Math.floor(from / STEP) * STEP + STEP;
+    return Array.from({ length: 1440 / STEP }, (_, i) => {
+      const m = first + i * STEP;
+      return { minutes: m, label: clockText(m), meta: durationLabel(m - from) };
+    });
+  };
+  const highlight = (i, scroll = true) => {
+    items[active]?.el.classList.remove('active');
+    active = Math.max(0, Math.min(items.length - 1, i));
+    items[active].el.classList.add('active');
+    if (scroll) items[active].el.scrollIntoView({ block: 'nearest' });
+  };
+  const open = () => {
+    if (!list.hidden || disabled) return;
+    items = options().map((o, i) => ({
+      ...o,
+      el: h('div', { class: 'time-option', onmousedown: (ev) => { ev.preventDefault(); pick(i); } },
+        h('span', {}, o.label), o.meta ? h('span', { class: 'time-meta' }, o.meta) : null),
+    }));
+    list.replaceChildren(...items.map((i) => i.el));
+    list.hidden = false;
+    // Start on the current value, or the nearest quarter after it (9:00 when empty).
+    const now = minutes ?? 9 * 60;
+    let i = items.findIndex((o) => o.minutes >= now);
+    if (i < 0) i = items.findIndex((o) => o.minutes % 1440 >= now % 1440);
+    highlight(i < 0 ? 0 : i, false);
+    list.scrollTop = Math.max(0, items[active].el.offsetTop - 2 * items[active].el.offsetHeight);
+  };
+  const close = () => { list.hidden = true; active = -1; };
+  const pick = (i) => { const m = items[i].minutes; close(); set(m); };
+  const commit = () => {
+    if (!input.value.trim()) return optional ? set(null) : set(minutes);
+    const parsed = parseTime(input.value);
+    if (parsed === null) input.classList.add('invalid');
+    else if (minutes !== null && parsed === minutes % 1440) input.value = clockText(minutes);
+    else set(parsed);
+  };
+
+  input.addEventListener('focus', () => { input.select(); open(); });
+  input.addEventListener('click', open);
+  input.addEventListener('blur', () => { close(); commit(); });
+  input.addEventListener('input', close);
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      if (list.hidden) open();
+      else highlight(active + (ev.key === 'ArrowDown' ? 1 : -1));
+      input.value = items[active].label;
+      input.select();
+    } else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      if (!list.hidden && items[active]?.label === input.value) pick(active);
+      else { close(); commit(); }
+    } else if (ev.key === 'Escape' && !list.hidden) {
+      // Closes the list only, not the dialog.
+      ev.preventDefault();
+      ev.stopPropagation();
+      close();
+      input.value = clockText(minutes);
+      input.select();
+    }
+  });
+
+  const el = h('span', { class: 'time-field' }, input, list);
+  return {
+    el,
+    input,
+    get value() {
+      if (input.value !== clockText(minutes)) commit();
+      return minutes;
+    },
+    set value(m) { set(m ?? (optional ? null : minutes), false); },
+  };
 }

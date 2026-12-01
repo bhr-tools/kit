@@ -15,7 +15,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -120,7 +120,7 @@
   max-width: min(420px, calc(100vw - 32px));
   padding: 10px 12px 10px 16px;
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r);
   background: var(--surface);
   box-shadow: var(--shadow);
   font-size: var(--fs-md);
@@ -246,7 +246,7 @@
   overscroll-behavior: contain;
   padding: 6px;
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -292,7 +292,7 @@
   max-width: calc(100vw - 32px);
   padding: 6px 6px 6px 14px;
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r);
   background: var(--surface);
   box-shadow: var(--shadow);
   font-size: var(--fs-sm);
@@ -369,3 +369,21 @@ body.has-modal .selection-bar { display: none; }
 .cal-day.selected { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .cal-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .popover.sheet .cal { width: 100%; }
+
+.time-field { position: relative; display: inline-flex; }
+.time-field > .time-input { width: 5.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.time-field > .time-input.invalid { border-color: var(--danger); }
+.time-list {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 20;
+  min-width: 100%; max-height: 220px; padding: 4px; overflow-y: auto;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.time-option {
+  display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px;
+  border-radius: var(--r-sm); font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer;
+}
+.time-option:hover, .time-option.active { background: var(--surface-hover); }
+.time-option.active { box-shadow: inset 3px 0 0 var(--accent); }
+.time-meta { color: var(--text-dim); }
