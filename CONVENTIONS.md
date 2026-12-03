@@ -58,7 +58,7 @@ Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
 | D3 | 11-25 | No shortcut that exists in a single app (open questions for Ben below) | – | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
 | D4 | 11-25 | Dark = Rosé Pine main, light = Dawn; accent pine (light) / foam (dark) | base.css | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D5 | 11-23 | Interface and code in English; editing in modal dialogs (Esc closes), never panels unfolding in a list | overlay.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline) | sortable, dropgaps.js | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
+| D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline); as in Todoist the dragged row leaves the list while dragged (12-03), so the line never crosses it | sortable, dropgaps.js v0.1.25 | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
 | D7 | 11-26 | One exit, at the bottom: a dialog with a footer (Cancel / Done) has no × nor Back at the top (kit, desktop and phone); a form's buttons go in the kit `footer`, not in its body; phone: no gesture duplicating a tap | overlay.js v0.1.22 | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ top actions | ✓ | ✓ |
 | D8 | 11-25 | Phone: tab bar + pushed pages + swipe-back, full-screen editing | tabbar.js, overlay.js | ✓ | ✗ project page | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | D9 | 11-12 | Group edits: Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited | select.js, selbar.js | ✓ | ✗ steps | ✓ | – | ✓ | ✗ | ✓ | ✓ |
@@ -75,6 +75,7 @@ Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
 | D20 | 12-01 | Keyboard hints ("Press a to add…") are not shown on phones | – | ? | ? | ? | ? | ? | ✗ | ? | – |
 | D21 | 12-01 | Tests never depend on today's date or weekday (fixed clock or relative dates); AZERTY keys in Playwright are sent as `KeyboardEvent` through `page.evaluate` | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D22 | 12-01 | Everything in a dialog footer is centred vertically: a status or a count beside the buttons sits on their middle line, not at the top | overlay.css v0.1.24 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D23 | 12-03 | Search filters: on a computer, right under the search field (results update as they change); on a phone, a full-page Filters dialog from a Filters button, the filters in use as removable chips under the field | – | – | – | – | ✗ phone page | ✓ | – | – | – |
 
 ## Open questions for Ben (2026-12-01)
 

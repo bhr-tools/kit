@@ -131,16 +131,26 @@ def dialogs(browser):
 def drag(browser):
     ctx, page = fresh(browser)
     first = page.locator(".row", has_text="Alpha").bounding_box()
-    third = page.locator(".row", has_text="Charlie").bounding_box()
     page.mouse.move(first["x"] + 20, first["y"] + first["height"] / 2)
     page.mouse.down()
-    page.mouse.move(first["x"] + 20, first["y"] + 20, steps=3)
+    page.mouse.move(first["x"] + 28, first["y"] + first["height"] / 2 + 8, steps=3)
+    # Todoist: the dragged row leaves the list, its neighbours close up.
+    expect(page.locator(".row.drag-source", has_text="Alpha")).to_have_count(1)
+    assert page.locator(".row", has_text="Alpha").bounding_box()["height"] == 0
+    bravo = page.locator(".row", has_text="Bravo").bounding_box()
+    assert abs(bravo["y"] - first["y"]) < 12, (bravo, first)
+    third = page.locator(".row", has_text="Charlie").bounding_box()
+    delta = page.locator(".row", has_text="Delta").bounding_box()
     page.mouse.move(third["x"] + 20, third["y"] + third["height"] + 2, steps=8)
     expect(page.locator(".drop-line")).to_be_visible()
+    # The line sits in the gap between Charlie and Delta, across no row.
+    line = page.locator(".drop-line").bounding_box()
+    assert third["y"] + third["height"] - 2 <= line["y"] <= delta["y"] + 2, (line, third, delta)
     page.wait_for_timeout(400)
     page.screenshot(path=f"{OUT}/drop-line.png")
     page.mouse.up()
     expect(page.locator(".drop-line")).to_be_hidden()
+    expect(page.locator(".drag-source")).to_have_count(0)
     assert rows(page) == ["Bravo", "Charlie", "Alpha", "Delta"], rows(page)
     # Onto a folder: it lights up, the row moves there.
     row = page.locator(".row", has_text="Delta").bounding_box()
