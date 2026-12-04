@@ -21,18 +21,18 @@ is left, not what was done" holds strictly for Project, not for every app
 
 Each app has 1 to 5 goals here; changing them is Ben's call.
 
-| App | Goals |
-|---|---|
-| GetDone | 1. Capture a task in seconds, offline, in plain words (Quick Add). 2. See what to do today and in the next days, nothing else. 3. Organise without limits (nested projects and tasks) but without bloat: no gamification, no scores, no stressful notifications. 4. Everything by keyboard (Vim) on a computer, by thumb on a phone. |
-| Project | 1. Know what keeping every date asks, in hours a day, so the work is spread rather than left to the last moment. 2. Each morning, see the few projects that ask the most and the next step of each. 3. Split a project into next steps and link steps across projects; replanning is done by /project (Claude Code), not in the app. |
-| Focus | 1. Start a Pomodoro or a stopwatch on a project in one gesture. 2. Measure the time really spent per project (read by Project). 3. Statistics that tell the reality: how much, when, and how it evolves; oriented towards progress, nothing in red, nothing that judges. |
-| Calendar | 1. Time blocking: draw, move, resize a block directly on the grid. 2. One set of calendars, live on every device (CalDAV), with read-only subscriptions. 3. No Google account: the data lives on Ben's server. |
-| Mail | 1. Get through the inbox fast: done means archived. 2. All accounts in one place, one at a time. 3. Read safely: no tracking, remote images only on demand. |
-| Meals | 1. Plan the next seven days' lunches and dinners in a few taps. 2. Get the shopping list of what was just planned, by aisle. 3. Recipes are a title and ingredients, nothing more. |
-| Inventory | 1. Type a slot (`A-12`) to see what it holds; type what you look for, even half-remembered, to find its slot. 2. Keep a record of the gear. 3. Read like a datasheet: dense, contrasted, square. |
-| CV | 1. One bank of facts (FR/EN) from which every CV and letter is built. 2. Send an application quickly: a CV of one page, a letter, the ATS check. 3. Follow the applications. 4. Publish the general CV to the personal site. |
+| App | How it solves the problem | Goals |
+|---|---|---|
+| GetDone | A task list you fill in plain words, that shows only what is to do. | 1. Write a task in 3 seconds, also offline. 2. See only what is to do today and in the next days. 3. No distraction: no score, no notification. 4. Everything by keyboard, or everything by thumb. |
+| Project | It turns each date into hours per day and shows the next step each morning. | 1. Know each morning how many hours per day it takes to keep all dates. 2. See each deadline come: one view of all dates and of the links between projects, to manage them calmly. 3. See the next step of the most urgent projects. 4. Replan with /project, never by hand. |
+| Focus | It measures the time spent working and lets you analyse it. | 1. Start a session in one gesture. 2. Measure the real time per project (Project reads it). 3. See your work change over time, with statistics that tell the truth and do not judge. |
+| Calendar | A minimal calendar, driven by the keyboard, independent of the big tech companies. | 1. Do everything by keyboard, with nothing extra. 2. Organise a busy period by blocking time on the grid. 3. The same calendar on every device, live, without Google. |
+| Mail | All accounts, synchronised everywhere, emptied in a few gestures. | 1. Empty the inbox fast: delete or archive with one key. 2. All accounts in one place, with the same folders and the same order on the web, the computer and the phone. 3. Read without being tracked. |
+| Meals | It plans the meals of the week and makes the shopping list from them. | 1. Plan the week in a few taps. 2. The shopping list makes itself, by aisle. 3. Recipes, plan and shopping in one place, simple and efficient. |
+| Inventory | Each part of the workshop has its slot; you find it by typing what you look for. | 1. Organise the workshop and find a part in seconds. 2. Keep a record of valuable gear and its proofs (invoices, warranties, photos). 3. Keep the count and buy again what is missing. |
+| CV | A bank of facts from which a matching CV and letter come out in minutes. | 1. Follow your applications. 2. Make a matching CV and cover letter fast. 3. Write everything once, in French and in English. |
 
-*Draft written from the READMEs on 2026-12-04, to be corrected by Ben.*
+*Validated by Ben on 2026-12-04 (doc "Objectifs des apps").*
 
 ## How changes are made
 
@@ -127,6 +127,13 @@ views touched, not tracked per app.
 - Project on phones: open a project as a pushed page with swipe-back (D8)? Group selection of steps (D9; Space is "Done" there)?
 - Meals: group selection on Recipes / Shopping (D9; Space ticks an item)? Validate / Done at the top of the phone header (D7)?
 - Inventory: "+ Add" is a tab of the phone bar, not a round + (D18).
+
+## Next pass, per app
+
+- Focus: D30 offline; statistics chosen by Ben (12-04): show the average per calendar day next to the average per active day; remove the "Top project" tile (it repeats the first row of the project table).
+- Kit: D7 sheets close from the bottom (no × at the top); menus hide key hints on phones (D20); a toast must not cover an open bottom sheet.
+- Meals: direct HTTP calls must send the offline queue first (GetDone `sendQueued`).
+- GetDone: Quick Add does not read short weekday names ("mon").
 
 ## Pending after the 2026-12-01 batch
 
