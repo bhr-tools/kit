@@ -32,7 +32,7 @@ Each app has 1 to 5 goals here; changing them is Ben's call.
 | Inventory | Each part of the workshop has its slot; you find it by typing what you look for. | 1. Organise the workshop and find a part in seconds. 2. Keep a record of valuable gear and its proofs (invoices, warranties, photos). 3. Keep the count and buy again what is missing. |
 | CV | A bank of facts from which a matching CV and letter come out in minutes. | 1. Follow your applications. 2. Make a matching CV and cover letter fast. 3. Write everything once, in French and in English. |
 
-*Validated by Ben on 2026-12-04 (doc "Objectifs des apps").*
+*Written from Ben's comments on 2026-12-04 (doc "Objectifs des apps"); changing them is his call.*
 
 ## How changes are made
 
