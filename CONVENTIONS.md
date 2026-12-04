@@ -9,6 +9,30 @@ A decision has a number, a date, the kit piece that carries it (if any) and an
 adoption line: ✓ done, ✗ to do, – does not apply, ? not checked yet. An empty
 or ✗ box is a debt: the next pass on that app pays it.
 
+## The goal of each app comes first
+
+Ben builds one simple, efficient app per precise need, rather than one app
+that does everything. Every change starts from the app's goals below: the UX
+is thought for the short term (pleasant to use today, the same gestures in
+every app) but always serves these goals. A feature, a view or a detail that
+serves none of them is left out. A view shows where things stand and what is
+left, not a record of what was done.
+
+Each app has 1 to 5 goals here; changing them is Ben's call.
+
+| App | Goals |
+|---|---|
+| GetDone | 1. Capture a task in seconds, offline, in plain words (Quick Add). 2. See what to do today and in the next days, nothing else. 3. Organise without limits (nested projects and tasks) but without bloat: no gamification, no scores, no stressful notifications. 4. Everything by keyboard (Vim) on a computer, by thumb on a phone. |
+| Project | 1. Know what keeping every date asks, in hours a day, so the work is spread rather than left to the last moment. 2. Each morning, see the few projects that ask the most and the next step of each. 3. Split a project into next steps and link steps across projects; replanning is done by /project (Claude Code), not in the app. |
+| Focus | 1. Start a Pomodoro or a stopwatch on a project in one gesture. 2. Measure the time really spent per project (read by Project). 3. Nothing else: no stats that judge. |
+| Calendar | 1. Time blocking: draw, move, resize a block directly on the grid. 2. One set of calendars, live on every device (CalDAV), with read-only subscriptions. 3. No Google account: the data lives on Ben's server. |
+| Mail | 1. Get through the inbox fast: done means archived. 2. All accounts in one place, one at a time. 3. Read safely: no tracking, remote images only on demand. |
+| Meals | 1. Plan the next seven days' lunches and dinners in a few taps. 2. Get the shopping list of what was just planned, by aisle. 3. Recipes are a title and ingredients, nothing more. |
+| Inventory | 1. Type a slot (`A-12`) to see what it holds; type what you look for, even half-remembered, to find its slot. 2. Keep a record of the gear. 3. Read like a datasheet: dense, contrasted, square. |
+| CV | 1. One bank of facts (FR/EN) from which every CV and letter is built. 2. Send an application quickly: a CV of one page, a letter, the ATS check. 3. Follow the applications. 4. Publish the general CV to the personal site. |
+
+*Draft written from the READMEs on 2026-12-04, to be corrected by Ben.*
+
 ## How changes are made
 
 **One fix, every app.** A problem fixed in one app is a question for all the
@@ -54,48 +78,54 @@ decision with ✗ boxes rather than leaving it unknown.
 
 ## Decisions
 
-Boxes as of 2026-12-01, after the first batch (kit v0.1.22 everywhere).
+Boxes as of 2026-12-04. Numbers are never reused. Merged on 12-04: D14 and
+D27 into D5, D25 into D1; D15 (no leftover of the old Assistant) dropped,
+done everywhere; D12, D13, D16 and D22 moved to the checklist below.
 
 | # | Date | Decision | Kit | GetDone | Project | Focus | Calendar | Mail | Meals | Inventory | CV |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| D1 | 11-25 | `u` = undo (stack of 50, pushed before the server answers); deleting something undoable asks no confirmation | undo.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D1 | 12-04 | Everything can be undone: `u` and an Undo toast (kit `undo`, stack of 50, pushed before the server answers) for every change, not only deletions — a date, a move (another day, list, project, folder), a field edited, a check, a reorder, a group edit. A dialog saved = one undo, whatever the number of fields. Deleting asks no confirmation; only what truly leaves the app (a mail sent, an access token revoked) asks to confirm | undo.js | ? | ✓ | ? | ? | ? | ? | ? | ? |
 | D2 | 11-25 | Keys in kit tables, `?` help generated, `/` search, Esc clears | keys.js, help.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D3 | 11-25 | No shortcut that exists in a single app (open questions for Ben below) | – | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
+| D3 | 12-04 | One action, one key: the same action has the same key in every app, and a key shared by the apps never means something else in one of them. An action that exists in one app only may have its own key, if it collides with no shared one | – | ✓ | ? | ✓ | ✗ `g` vs `gg` | ✓ | ✓ | ✓ | ✗ Alt+j/k |
 | D4 | 11-25 | Dark = Rosé Pine main, light = Dawn; accent pine (light) / foam (dark) | base.css | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D5 | 11-23 | Interface and code in English; editing in modal dialogs (Esc closes), never panels unfolding in a list | overlay.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| D5 | 12-04 | A click (Enter) opens an item. If what it holds is short to read (a note, links), it unfolds in place: no separate button, one item unfolded at a time (opening another folds the first), all folded when leaving the page. Otherwise, and always to edit, it opens in a modal dialog (Esc closes), never a panel unfolding in a list. A row of cards unfolds as a whole, with one button under the row (a phone, one card per row, keeps it in the card). Interface and code in English | overlay.js | ? | ✓ | ? | ? | ? | ? | ? | ? |
 | D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline); as in Todoist the dragged row leaves the list while dragged (12-03), so the line never crosses it | sortable, dropgaps.js v0.1.25 | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
-| D7 | 11-26 | One exit, at the bottom: a dialog with a footer (Cancel / Done) has no × nor Back at the top (kit, desktop and phone); a form's buttons go in the kit `footer`, not in its body; phone: no gesture duplicating a tap | overlay.js v0.1.22 | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ top actions | ✓ | ✓ |
+| D7 | 12-04 | One exit, at the bottom, everywhere: dialogs, sheets (date calendar, menus) and pages without a footer close from the bottom (Cancel / Done, or a bottom bar) or by a tap outside; never a × or a Back at the top. A form's buttons go in the kit `footer`, not in its body. Phone: no gesture duplicating a tap (swipe-back stays, it duplicates no button) | overlay.js | ✗ sheets × | ? | ? | ? | ? | ✗ top actions | ? | ? |
 | D8 | 11-25 | Phone: tab bar + pushed pages + swipe-back, full-screen editing | tabbar.js, overlay.js | ✓ | ✗ project page | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | D9 | 11-12 | Group edits: Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited | select.js, selbar.js | ✓ | ✗ steps | ✓ | – | ✓ | ✗ | ✓ | ✓ |
 | D10 | 12-01 | Digit keys are the AZERTY keys without Shift; declare `keys: ['1']` or `digit: true`, the kit matches `&` and shows `&` (ranges written out). Titles and hints use `displayKey`, never a digit typed by hand | keymap.js v0.1.21 | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |
 | D11 | 12-01 | Dates and times: kit `dateField` / `monthCalendar` + `timeField`, never a native input. Minimal: no Today / Next week shortcuts. Time: GetDone optional, Focus and Calendar required. A field about the past (search, log) takes `past: true` | datefield.js v0.1.21 | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
-| D12 | 12-01 | A scrollbar appearing never moves a header or its buttons: `scrollbar-gutter: stable` on the element that scrolls (`html` when the page scrolls) | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D13 | 12-01 | Bars and gauges have rounded ends (same radius both sides), never a square start (Inventory: square on purpose) | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ |
-| D14 | 12-01 | Expanding one card of a row expands the whole row (no half-empty row), with one button under the row, never one per card (a phone, one card per row, keeps it in the card) | – | – | ✓ | – | – | – | – | – | – |
-| D15 | 12-01 | No leftover of the old Assistant (connect flow, "Connected apps", read tokens, texts, icons) | – | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D16 | 12-01 | Nothing overflows: a label never leaves its column or overlaps a grid, a title in a fixed box is clamped to whole lines, a table never makes a phone page wider than the screen (ellipsis, `min-width: 0`) | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D17 | 12-01 | A named thing (project) gets the next colour of the kit palette at creation, stored, and keeps it wherever it is drawn (mixed with `--text` on Dawn when it carries meaning) | palette (Go) | – | ✓ | ✓ | – | – | – | – | – |
-| D18 | 12-01 | Phone: the main "add" of a view is the kit's round `.fab` (bottom right, above the tab bar); toasts leave it free | nav.css v0.1.22 | ✗ own copy | ? | ✗ own copy | ✗ own copy | ? | ✗ own copy | ✗ tab (Ben) | – |
-| D19 | 12-01 | An app whose phone tab bar is not the kit's height sets `--tabbar-h` (toasts, selection bar, `+` sit above it) | base.css | ? | ? | ✓ | ? | ? | ? | ✓ | – |
-| D20 | 12-01 | Keyboard hints ("Press a to add…") are not shown on phones | – | ? | ? | ? | ? | ? | ✗ | ? | – |
+| D18 | 12-01 | Phone: the main "add" of a view is the kit's round `.fab` (bottom right, above the tab bar); toasts leave it free | nav.css v0.1.22 | ✗ own copy | ✓ | ✗ own copy | ✗ own copy | ? | ✗ own copy | ✗ tab (Ben) | – |
+| D19 | 12-01 | An app whose phone tab bar is not the kit's height sets `--tabbar-h` (toasts, selection bar, `+` sit above it) | base.css | ? | ✓ | ✓ | ? | ? | ? | ✓ | – |
+| D20 | 12-01 | Keyboard hints ("Press a to add…") are not shown on phones | – | ? | ✓ | ? | ? | ? | ✗ | ? | – |
 | D21 | 12-01 | Tests never depend on today's date or weekday (fixed clock or relative dates); AZERTY keys in Playwright are sent as `KeyboardEvent` through `page.evaluate` | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D22 | 12-01 | Everything in a dialog footer is centred vertically: a status or a count beside the buttons sits on their middle line, not at the top | overlay.css v0.1.24 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D23 | 12-03 | Search filters: on a computer, right under the search field (results update as they change); on a phone, a full-page Filters dialog from a Filters button, the filters in use as removable chips under the field | – | – | – | – | ✗ phone page | ✓ | – | – | – |
 | D24 | 12-03 | Search filters on a computer: fixed lines whatever the width (toggles in a first column, fields in a second, both aligned), every control of a line the same height, nothing moves when a filter is switched on (no bold on the active toggle, a field shown in its own place). Checked by an e2e layout test over widths 769–1920 and phones (Mail: `tests/e2e/layout.py`) | – | – | – | – | ✗ | ✓ | – | – | – |
-| D25 | 12-04 | Every change can be undone, not only deletions: a date, a move (to another day, list, project, folder), a field edited, a check, a reorder, a group edit each push a kit `undo` entry (toast with Undo + `u`). Only what truly leaves the app (a mail sent) asks to confirm instead | undo.js | ? | ? | ? | ? | ? | ? | ? | ? |
-| D26 | 12-04 | Done items serve "what is left", not a log: checking one removes it from "now" views at once (the Undo toast brings it back); where a list keeps them, they sit after the open items, one dim line no taller than an open one, not draggable, and can be unchecked | – | ? | ? | ? | ? | ? | ? | ? | ? |
-| D27 | 12-04 | Details of an item read in a list (note, links): a click on the item unfolds them, no separate button; one item unfolded at a time (another click moves it), all folded when leaving the page. Editing stays in a dialog (D5) | – | ? | ? | ? | ? | ? | ? | ? | ? |
-| D28 | 12-04 | Dropping onto a container (a day, a project): its header takes the accent tint and the insertion line shows where the item lands; no dashed outline, no tint over the container's own controls (Add task) | – | ? | ? | ? | ? | ? | ? | ? | ? |
+| D26 | 12-04 | Done items serve "what is left", not a log: checking one removes it from "now" views at once (the Undo toast brings it back); where a list keeps them, they sit after the open items, one dim line no taller than an open one, not draggable, and can be unchecked. No counter of what was done | – | ? | ✓ | ? | ? | ? | ? | ? | ? |
+| D28 | 12-04 | Dropping onto a container (a day, a project): its header takes the accent tint and the insertion line shows where the item lands; no dashed outline, no tint over the container's own controls (Add task) | – | ? | – | ? | ? | ? | ? | ? | ? |
+| D29 | 12-04 | Empty and error states: an empty view says in one line what will appear there and offers its main action (never a blank page); a failed action says what failed in an error toast, keeps what was typed, and its change is not shown as done; loading never shows a blank page (last known data first) | errors.js | ? | ? | ? | ? | ? | ? | ? | ? |
+| D30 | 12-04 | Offline: the app opens and reads from the last copy on the device; changes made offline are kept on the device and sent when the connection returns (kit `offline` + `sync`), in order, without losing any; one discreet indicator says it is offline or has changes waiting, nothing blocks. Where it cannot apply (sending a mail, a live CalDAV write), the action says it needs the connection | offline, sync | ✓ | ? | ✗ next pass | ? | – | ✓ | ? | ? |
+
+## Checklist before delivering (every app, every change)
+
+Quality checks, not choices: they are verified on the screenshots of the
+views touched, not tracked per app.
+
+- A scrollbar appearing never moves a header or its buttons: `scrollbar-gutter: stable` on the element that scrolls (`html` when the page scrolls). *(was D12)*
+- Bars and gauges have rounded ends, the same radius both sides (Inventory: square on purpose). *(was D13)*
+- Nothing overflows: a label never leaves its column or overlaps a grid, a title in a fixed box is clamped to whole lines, a table never makes a phone page wider than the screen (ellipsis, `min-width: 0`). *(was D16)*
+- Everything in a dialog footer is centred vertically: a status or a count beside the buttons sits on their middle line. *(was D22)*
+- The view still serves the app's goals (top of this file), on a computer and on a phone.
 
 ## Open questions for Ben (2026-12-01)
 
 - "New": `a` (GetDone, Meals, Calendar, Inventory) or `n` (CV, Project, Focus)?
 - Move a selected thing: `J` / `K` everywhere (CV uses Alt+j / Alt+k)?
-- Calendar's own keys: `g` (go to a date; `gg` is "top" elsewhere), `y` / `p`, `d` / `w` / `m` views. Project's: `z`, `,`, `E`. GetDone: add `x` as Space for select, as elsewhere?
+- Calendar: `g` (go to a date) collides with `gg` (top) under D3: which key for "go to a date"? GetDone: add `x` as Space for select, as elsewhere?
 - Project on phones: open a project as a pushed page with swipe-back (D8)? Group selection of steps (D9; Space is "Done" there)?
 - Meals: group selection on Recipes / Shopping (D9; Space ticks an item)? Validate / Done at the top of the phone header (D7)?
 - Inventory: "+ Add" is a tab of the phone bar, not a round + (D18).
-- Phone: a sheet (date calendar, menus) closes with an × at its top and a tap outside; a page without a footer (help, settings) has Back at the top plus swipe-back. Keep, or a bottom bar everywhere (D7)?
 
 ## Pending after the 2026-12-01 batch
 
