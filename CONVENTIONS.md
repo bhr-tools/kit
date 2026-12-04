@@ -107,6 +107,7 @@ done everywhere; D12, D13, D16 and D22 moved to the checklist below.
 | D28 | 12-04 | Dropping onto a container (a day, a project): its header takes the accent tint and the insertion line shows where the item lands; no dashed outline, no tint over the container's own controls (Add task) | – | ✓ | – | ? | ? | ? | ? | ? | ? |
 | D29 | 12-04 | Empty and error states: an empty view says in one line what will appear there and offers its main action (never a blank page); a failed action says what failed in an error toast, keeps what was typed, and its change is not shown as done; loading never shows a blank page (last known data first) | errors.js | ? | ? | ? | ? | ? | ? | ? | ? |
 | D30 | 12-04 | Offline: the app opens and reads from the last copy on the device; changes made offline are kept on the device and sent when the connection returns (kit `offline` + `sync`), in order, without losing any; one discreet indicator says it is offline or has changes waiting, nothing blocks. Where it cannot apply (sending a mail, a live CalDAV write), the action says it needs the connection | offline, sync | ✓ | ? | ✗ next pass | ? | – | ✓ | ? | ? |
+| D31 | 12-04 | Phone: a list that can be refreshed is pulled down to refresh (kit `pullToRefresh`, follows the finger on every phone), never a refresh button | swipe.js v0.1.26 | – | – | – | ? | ✓ | – | – | – |
 
 ## Checklist before delivering (every app, every change)
 
