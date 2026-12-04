@@ -15,8 +15,9 @@ Ben builds one simple, efficient app per precise need, rather than one app
 that does everything. Every change starts from the app's goals below: the UX
 is thought for the short term (pleasant to use today, the same gestures in
 every app) but always serves these goals. A feature, a view or a detail that
-serves none of them is left out. A view shows where things stand and what is
-left, not a record of what was done.
+serves none of them is left out. Each view serves its app's goal: "show what
+is left, not what was done" holds strictly for Project, not for every app
+(Focus shows what was done on purpose, Mail archives, …).
 
 Each app has 1 to 5 goals here; changing them is Ben's call.
 
@@ -24,7 +25,7 @@ Each app has 1 to 5 goals here; changing them is Ben's call.
 |---|---|
 | GetDone | 1. Capture a task in seconds, offline, in plain words (Quick Add). 2. See what to do today and in the next days, nothing else. 3. Organise without limits (nested projects and tasks) but without bloat: no gamification, no scores, no stressful notifications. 4. Everything by keyboard (Vim) on a computer, by thumb on a phone. |
 | Project | 1. Know what keeping every date asks, in hours a day, so the work is spread rather than left to the last moment. 2. Each morning, see the few projects that ask the most and the next step of each. 3. Split a project into next steps and link steps across projects; replanning is done by /project (Claude Code), not in the app. |
-| Focus | 1. Start a Pomodoro or a stopwatch on a project in one gesture. 2. Measure the time really spent per project (read by Project). 3. Nothing else: no stats that judge. |
+| Focus | 1. Start a Pomodoro or a stopwatch on a project in one gesture. 2. Measure the time really spent per project (read by Project). 3. Statistics that tell the reality: how much, when, and how it evolves; oriented towards progress, nothing in red, nothing that judges. |
 | Calendar | 1. Time blocking: draw, move, resize a block directly on the grid. 2. One set of calendars, live on every device (CalDAV), with read-only subscriptions. 3. No Google account: the data lives on Ben's server. |
 | Mail | 1. Get through the inbox fast: done means archived. 2. All accounts in one place, one at a time. 3. Read safely: no tracking, remote images only on demand. |
 | Meals | 1. Plan the next seven days' lunches and dinners in a few taps. 2. Get the shopping list of what was just planned, by aisle. 3. Recipes are a title and ingredients, nothing more. |
@@ -102,7 +103,7 @@ done everywhere; D12, D13, D16 and D22 moved to the checklist below.
 | D21 | 12-01 | Tests never depend on today's date or weekday (fixed clock or relative dates); AZERTY keys in Playwright are sent as `KeyboardEvent` through `page.evaluate` | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D23 | 12-03 | Search filters: on a computer, right under the search field (results update as they change); on a phone, a full-page Filters dialog from a Filters button, the filters in use as removable chips under the field | – | – | – | – | ✗ phone page | ✓ | – | – | – |
 | D24 | 12-03 | Search filters on a computer: fixed lines whatever the width (toggles in a first column, fields in a second, both aligned), every control of a line the same height, nothing moves when a filter is switched on (no bold on the active toggle, a field shown in its own place). Checked by an e2e layout test over widths 769–1920 and phones (Mail: `tests/e2e/layout.py`) | – | – | – | – | ✗ | ✓ | – | – | – |
-| D26 | 12-04 | Done items serve "what is left", not a log: checking one removes it from "now" views at once (the Undo toast brings it back); where a list keeps them, they sit after the open items, one dim line no taller than an open one, not draggable, and can be unchecked. No counter of what was done | – | ? | ✓ | ? | ? | ? | ? | ? | ? |
+| D26 | 12-04 | In a to-do list (tasks, steps, shopping), done items serve "what is left", not a log (an app whose goal is what was done, like Focus, is not concerned): checking one removes it from "now" views at once (the Undo toast brings it back); where a list keeps them, they sit after the open items, one dim line no taller than an open one, not draggable, and can be unchecked. No counter of what was done | – | ? | ✓ | ? | ? | ? | ? | ? | ? |
 | D28 | 12-04 | Dropping onto a container (a day, a project): its header takes the accent tint and the insertion line shows where the item lands; no dashed outline, no tint over the container's own controls (Add task) | – | ? | – | ? | ? | ? | ? | ? | ? |
 | D29 | 12-04 | Empty and error states: an empty view says in one line what will appear there and offers its main action (never a blank page); a failed action says what failed in an error toast, keeps what was typed, and its change is not shown as done; loading never shows a blank page (last known data first) | errors.js | ? | ? | ? | ? | ? | ? | ? | ? |
 | D30 | 12-04 | Offline: the app opens and reads from the last copy on the device; changes made offline are kept on the device and sent when the connection returns (kit `offline` + `sync`), in order, without losing any; one discreet indicator says it is offline or has changes waiting, nothing blocks. Where it cannot apply (sending a mail, a live CalDAV write), the action says it needs the connection | offline, sync | ✓ | ? | ✗ next pass | ? | – | ✓ | ? | ? |
