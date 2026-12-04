@@ -55,7 +55,7 @@ code, a kit piece), and every app gets a box.
    (the full audit against every decision is done only when Ben asks).
    Before/after screenshots of the views touched only (desktop 1600×900 and
    phone 390×844, light; dark too when colours changed;
-   `~/Dev/Harmonisation/tools/`), Go + JS + e2e tests, signed commit, push.
+   `~/Dev/bhr-tools/Kit/tools/`), Go + JS + e2e tests, signed commit, push.
    An agent's report lists: done, deviations, boxes changed, and *problems
    found that another app may have*.
 4. *Harmonise* — the supervisor merges the reports: a problem seen in one
@@ -141,6 +141,6 @@ views touched, not tracked per app.
 Round 2 is committed in every app on kit v0.1.23 (Go, JS and e2e tests green)
 and deployed through the flake, but it was not reviewed on screen and its
 reports were never merged. The next pass on an app: before/after screenshots
-of the views it changed (`~/Dev/Harmonisation/tools/`), then fill the D18–D20
+of the views it changed (`~/Dev/bhr-tools/Kit/tools/`), then fill the D18–D20
 boxes above (? → ✓/✗). Focus's e2e month-move step is flaky (the project menu
 sometimes still covers "Move").
