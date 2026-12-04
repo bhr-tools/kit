@@ -21,16 +21,21 @@ code, a kit piece), and every app gets a box.
    decision here) and items of one app; questions to Ben go in one message.
 2. *Kit* — the supervisor alone changes the kit, tests it, tags one release.
    Never several agents in the kit at once.
-3. *Apps, in parallel* — one agent per app, in its own repo: bump the kit,
-   do its items, **then audit the app against every decision of this file**
-   (not only the new ones), fix what is cheap and in line, report the rest.
-   Before/after screenshots of every view touched (desktop 1600×900 and phone
-   390×844, light and dark; `~/Dev/Harmonisation/tools/`), Go + JS + e2e tests,
-   signed commit, push. The report lists: done, deviations, boxes changed,
-   and *problems found that another app may have*.
+3. *Apps* — by default the supervisor does them itself, one after the other,
+   in this conversation (cheaper than agents re-reading everything). Agents
+   only for a big batch (real code in 3+ apps): one **Sonnet** agent
+   (`model: sonnet`) per app *that has items*, never one per app by default;
+   the supervisor (Opus) keeps the kit, the brief and the harmonisation.
+   Per app: bump the kit, do its items, check **the decisions of the batch**
+   (the full audit against every decision is done only when Ben asks).
+   Before/after screenshots of the views touched only (desktop 1600×900 and
+   phone 390×844, light; dark too when colours changed;
+   `~/Dev/Harmonisation/tools/`), Go + JS + e2e tests, signed commit, push.
+   An agent's report lists: done, deviations, boxes changed, and *problems
+   found that another app may have*.
 4. *Harmonise* — the supervisor merges the reports: a problem seen in one
    app is looked for in the others (new decision, kit fix, second round of
-   agents if needed), screenshots of the same component across apps are
+   another pass if needed), screenshots of the same component across apps are
    compared, this file's boxes are updated, then one `nix flake update` of
    the apps in Nixos-Server. Ben rebuilds.
 
