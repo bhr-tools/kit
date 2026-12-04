@@ -117,6 +117,7 @@ views touched, not tracked per app.
 - A scrollbar appearing never moves a header or its buttons: `scrollbar-gutter: stable` on the element that scrolls (`html` when the page scrolls). *(was D12)*
 - Bars and gauges have rounded ends, the same radius both sides (Inventory: square on purpose). *(was D13)*
 - Nothing overflows: a label never leaves its column or overlaps a grid, a title in a fixed box is clamped to whole lines, a table never makes a phone page wider than the screen (ellipsis, `min-width: 0`). *(was D16)*
+- No CSS multi-column (`columns:`) in an area that scrolls: iOS WebKit paints it wrong while scrolling; a grid instead (Meals recipe sheet, 12-04; no other app uses it).
 - Everything in a dialog footer is centred vertically: a status or a count beside the buttons sits on their middle line. *(was D22)*
 - The view still serves the app's goals (top of this file), on a computer and on a phone.
 
