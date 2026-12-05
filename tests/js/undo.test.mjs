@@ -55,3 +55,11 @@ test('an undo that reports false stays, a custom message is shown', async () => 
   assert.equal(await undo.run(), true);
   assert.equal(r.toasts.at(-1).msg, 'Restored "Milk"');
 });
+
+test('the undone message keeps the label as it is', async () => {
+  const r = recorder();
+  const undo = createUndo({ toast: r.toast });
+  undo.push({ label: 'Trips moved to Projects', undo() {} }, { quiet: true });
+  await undo.run();
+  assert.equal(r.toasts.at(-1).msg, 'Undone: Trips moved to Projects');
+});
