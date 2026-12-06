@@ -102,7 +102,7 @@ done everywhere; D12, D13, D16 and D22 moved to the checklist below.
 | D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline); as in Todoist the dragged row leaves the list while dragged (12-03), so the line never crosses it | sortable, dropgaps.js v0.1.25 | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
 | D7 | 12-04 | One exit, at the bottom, everywhere: dialogs, sheets (date calendar, menus) and pages without a footer close from the bottom (Cancel / Done, or a bottom bar) or by a tap outside; never a × or a Back at the top. A form's buttons go in the kit `footer`, not in its body. Phone: no gesture duplicating a tap (swipe-back stays, it duplicates no button). Kit v0.1.28: `openModal` puts nothing in the header but the title and generates a footer (Close, or Cancel + the action); sheets end with Cancel | overlay.js v0.1.28 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D8 | 11-25 | Phone: tab bar + pushed pages + swipe-back, full-screen editing | tabbar.js, overlay.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
-| D9 | 11-12 | Group edits: Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited. Not for short lists ticked one by one (Ben, 12-06: Project steps, Meals) | select.js, selbar.js | ✓ | – | ✓ | – | ✗ phone selection | – | ✓ | ✓ |
+| D9 | 11-12 | Group edits: Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited. Not for short lists ticked one by one (Ben, 12-06: Project steps, Meals) | select.js, selbar.js | ✓ | – | ✓ | – | ✓ | – | ✓ | ✓ |
 | D10 | 12-01 | Digit keys are the AZERTY keys without Shift; declare `keys: ['1']` or `digit: true`, the kit matches `&` and shows `&` (ranges written out). Titles and hints use `displayKey`, never a digit typed by hand | keymap.js v0.1.21 | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |
 | D11 | 12-01 | Dates and times: kit `dateField` / `monthCalendar` + `timeField`, never a native input. Minimal: no Today / Next week shortcuts. Time: GetDone optional, Focus and Calendar required. A field about the past (search, log) takes `past: true` | datefield.js v0.1.21 | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
 | D17 | 12-01 | A named thing (project) gets the next colour of the kit palette at creation, stored, and keeps it wherever it is drawn (mixed with `--text` on Dawn when it carries meaning) | palette (Go) | – | ✓ | ✓ | – | – | – | – | – |
@@ -139,11 +139,10 @@ confirmations in D1).
 
 ## Next pass, per app
 
-After the 12-06 batch (kit v0.1.31 everywhere):
+After the 12-06 batch (kit v0.1.31 everywhere; Focus on v0.1.32, whose suggest.js only adds options):
 
 - Calendar: Series edits ("this and following") are not undoable: the server splits the series; they are confirmed meanwhile.
-- Mail: D9 selection mode on phones (kit select.js / selbar.js).
-- Focus: D30 full offline (start a session without the server: the timer would move to the device — Ben's call first); picker.js → thin wrapper over kit suggest.js.
+- Focus: D30 full offline (start a session without the server: the timer would move to the device — Ben's call first).
 - CV: its own undo → kit undo.js (then deletions can drop their confirmation).
 - GetDone: web/js/dnd.js → kit drag.js / pointer.js.
 - Kit: `apply` and the `sync_ops` record are not one transaction (a crash between them replays a change once); fixing it needs every store method to take a transaction. `u` does nothing while a dialog is open (the toast's Undo still works). A `footer: false` option would be cleaner than `footer: []` for dialogs with their own buttons.
