@@ -69,7 +69,7 @@ def desktop(b, scheme):
     page.keyboard.press("d"); snap(page, f"{n}-day", 700)
     page.keyboard.press("q"); snap(page, f"{n}-quickadd"); esc(page); esc(page)
     page.keyboard.press("?"); snap(page, f"{n}-help"); esc(page)
-    page.keyboard.press("g"); page.keyboard.type("15 nov"); snap(page, f"{n}-goto"); esc(page); esc(page)
+    page.keyboard.press(":"); page.keyboard.type("15 nov"); snap(page, f"{n}-goto"); esc(page); esc(page)
     page.keyboard.press("/"); snap(page, f"{n}-search", 700); esc(page); esc(page)
     page.locator("#settings-menu").click(); snap(page, f"{n}-settings"); esc(page)
     ctx.close()

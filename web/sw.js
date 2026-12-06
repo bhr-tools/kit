@@ -10,6 +10,7 @@
 // locked app shows nothing offline.
 const CACHE = `app-${VERSION}`;
 const API = 'api-last';
+const API_MAX = 300; // copies kept; the oldest go first
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE)
@@ -49,7 +50,10 @@ async function readAPI(req) {
   tell(false);
   if (res.status === 401) await caches.delete(API);
   else if (res.ok && (res.headers.get('Content-Type') || '').includes('application/json')) {
+    await cache.delete(req.url); // re-inserted last: the keys stay oldest first
     await cache.put(req.url, res.clone());
+    const keys = await cache.keys();
+    for (const k of keys.slice(0, Math.max(0, keys.length - API_MAX))) await cache.delete(k);
   }
   return res;
 }
