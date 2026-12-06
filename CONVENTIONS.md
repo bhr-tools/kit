@@ -99,7 +99,7 @@ done everywhere; D12, D13, D16 and D22 moved to the checklist below.
 | D3 | 12-06 | One action, one key: the same action has the same key in every app, and a key shared by the apps never means something else in one of them. An action that exists in one app only may have its own key, if it collides with no shared one. Shared keys (Ben, 12-06): `a` new · `x` select · `d` delete · `J`/`K` move the selected thing · `u` undo · Space check/done. Calendar: go to a date `:`; delete here stays `x` (`d` is the Days view; Calendar has no selection). Project: next/previous project `]`/`[`. Focus: next phase and cancel leave `n` and `x` | – | ✓ | ✓ | ✓ | ✓ (`x` deletes here: `d` is the Days view, exception kept by Ben 12-06) | ✓ | ✓ | ✓ | ✓ |
 | D4 | 11-25 | Dark = Rosé Pine main, light = Dawn; accent pine (light) / foam (dark) | base.css | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D5 | 12-04 | A click (Enter) opens an item. If what it holds is short to read (a note, links), it unfolds in place: no separate button, one item unfolded at a time (opening another folds the first), all folded when leaving the page. Otherwise, and always to edit, it opens in a modal dialog (Esc closes), never a panel unfolding in a list. A row of cards unfolds as a whole, with one button under the row (a phone, one card per row, keeps it in the card). Interface and code in English | overlay.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline); as in Todoist the dragged row leaves the list while dragged (12-03), so the line never crosses it | sortable, dropgaps.js v0.1.25 | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
+| D6 | 11-26 | Reorder = drag with one insertion line (no arrows, no row outline); as in Todoist the dragged row leaves the list while dragged (12-03), so the line never crosses it | sortable, dropgaps.js v0.1.25; dragTo v0.1.33 (GetDone) | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ |
 | D7 | 12-04 | One exit, at the bottom, everywhere: dialogs, sheets (date calendar, menus) and pages without a footer close from the bottom (Cancel / Done, or a bottom bar) or by a tap outside; never a × or a Back at the top. A form's buttons go in the kit `footer`, not in its body. Phone: no gesture duplicating a tap (swipe-back stays, it duplicates no button). Kit v0.1.28: `openModal` puts nothing in the header but the title and generates a footer (Close, or Cancel + the action); sheets end with Cancel | overlay.js v0.1.28 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | D8 | 11-25 | Phone: tab bar + pushed pages + swipe-back, full-screen editing | tabbar.js, overlay.js | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | D9 | 11-12 | Group edits: Ctrl / Shift+click select, bottom bar of actions (phone: ⋯ → Select) wherever a list of items can be edited. Not for short lists ticked one by one (Ben, 12-06: Project steps, Meals) | select.js, selbar.js | ✓ | – | ✓ | – | ✓ | – | ✓ | ✓ |
@@ -139,12 +139,11 @@ confirmations in D1).
 
 ## Next pass, per app
 
-After the 12-06 batch (kit v0.1.31 everywhere; Focus on v0.1.32, whose suggest.js only adds options):
+After the 12-06 batch (kit v0.1.31 everywhere; Focus on v0.1.32, whose suggest.js only adds options; GetDone on v0.1.33, whose drag.js adds dragTo and whose pointer.js swallows the click and the context menu that end a drag and cancels it when the window loses focus — the other apps get that when they next update the kit; sortable and draggable keep their options):
 
 - Calendar: Series edits ("this and following") are not undoable: the server splits the series; they are confirmed meanwhile.
 - Focus: D30 full offline (start a session without the server: the timer would move to the device — Ben's call first).
 - CV: its own undo → kit undo.js (then deletions can drop their confirmation).
-- GetDone: web/js/dnd.js → kit drag.js / pointer.js.
 - Kit: `apply` and the `sync_ops` record are not one transaction (a crash between them replays a change once); fixing it needs every store method to take a transaction. `u` does nothing while a dialog is open (the toast's Undo still works). A `footer: false` option would be cleaner than `footer: []` for dialogs with their own buttons.
 
 ## Pending after the 2026-12-01 batch
