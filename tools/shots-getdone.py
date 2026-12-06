@@ -93,7 +93,7 @@ def phone(b, scheme):
     page.wait_for_timeout(3500)  # the toast of the quick add is gone
     page.locator(".field-button.due").tap(); snap(page, f"{n}-date-detail", 600)
     page.locator(".sheet-backdrop").tap(position={"x": 200, "y": 40}); page.wait_for_timeout(300)
-    page.locator(".detail-close").tap(); page.wait_for_timeout(300)
+    page.locator(".detail-modal .modal-back").tap(); page.wait_for_timeout(300)
     page.locator("#more-button").tap(); snap(page, f"{n}-more")
     page.locator(".popover .menu-item", has_text="Select tasks").tap(); page.wait_for_timeout(400)
     page.locator("#tasks .task-row").nth(0).tap(); page.locator("#tasks .task-row").nth(1).tap()
