@@ -25,7 +25,7 @@ def desktop(b, scheme):
     snap(page, f"{n}-apps")
     page.locator(".type-chips .chip").first.click(button="right"); snap(page, f"{n}-menu", 300); esc(page)
     page.keyboard.press("?"); snap(page, f"{n}-help", 400); esc(page)
-    page.keyboard.press("n"); snap(page, f"{n}-new-app", 400); esc(page)
+    page.keyboard.press("a"); snap(page, f"{n}-new-app", 400); esc(page)
     page.locator(".apps-row[data-id]").first.click(); snap(page, f"{n}-app", 1500)
     if page.locator(".date-button").count():
         page.locator(".date-button").first.click(); snap(page, f"{n}-deadline", 400); esc(page)
