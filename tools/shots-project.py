@@ -34,7 +34,7 @@ def desktop(b, scheme):
     page = ctx.new_page(); watch(page); page.goto(BASE + "/#today"); n = f"desk-{scheme}"
     expect(page.locator(".card").first).to_be_visible()
     snap(page, f"{n}-today", 700)
-    page.locator(".card-toggle").first.click(); snap(page, f"{n}-today-open")
+    page.locator(".card").first.hover(); snap(page, f"{n}-today-open")
     page.locator(".chart").scroll_into_view_if_needed(); snap(page, f"{n}-today-chart")
     page.keyboard.press("2"); page.locator(".list-item", has_text="IDM 2").click(); snap(page, f"{n}-project")
     page.locator(".step").nth(1).locator(".step-title").click(); page.keyboard.press("e")
