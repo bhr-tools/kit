@@ -5,11 +5,14 @@ Shared pieces of the bhr-tools web apps (Go + SQLite + vanilla JS). It shares
 components.
 
 - **Layer 1, invisible base**: server start-up, HTTP helpers, auth, numbered
-  migrations, attachments, offline sync, DOM helpers.
+  migrations, attachments, offline sync (and, for apps without it, a read-only
+  last copy: `server.Options.ReadOffline` + `connection.js`), DOM helpers.
 - **Layer 2, interaction primitives**: dialogs and sheets, keyboard tables with
   `?` help, undo, drag gestures, selection, swipes, phone navigation, lock,
   suggestions under a field (`suggest.js`), the round + of phone views (`.fab`), the bar of group actions
   (`selbar.js`), a day field with its month calendar and a time field (`datefield.js`).
+  `connection.js`: service worker registration, the offline pill, `onResume`
+  (reload after sleep, network back, new day).
   Same behaviour everywhere, no imposed look.
 - **Layer 3, tokens**: `web/css/base.css` — Rosé Pine (main / Dawn), roles
   (`--bg`, `--text`, `--accent`…) and scales (`--r-*`, `--fs-*`…). Kit

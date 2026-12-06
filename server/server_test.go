@@ -53,6 +53,12 @@ func TestServiceWorkerListsAppAndKitFiles(t *testing.T) {
 	if strings.Contains(sw, `"/kit/sw.js"`) || strings.Contains(sw, ".go\"") {
 		t.Error("sw.js lists itself or Go files")
 	}
+	if !strings.Contains(sw, "const READ_API = false;") {
+		t.Error("sw.js reads the API offline without ReadOffline")
+	}
+	if ro := get(t, Handler(Options{Web: app, Offline: true, ReadOffline: true}), "/sw.js").Body.String(); !strings.Contains(ro, "const READ_API = true;") {
+		t.Error("ReadOffline not passed to sw.js")
+	}
 	if rec := get(t, Handler(Options{Web: app}), "/sw.js"); strings.Contains(rec.Body.String(), "VERSION") {
 		t.Error("sw.js served without Offline")
 	}

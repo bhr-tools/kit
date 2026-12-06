@@ -177,16 +177,22 @@ def phone(browser):
         time.sleep(0.4)
         box = modal.bounding_box()
         assert box["x"] == 0 and box["width"] == 390 and box["height"] > 800, box
-        expect(page.locator(".modal-close .close-text")).to_have_text("Back")
+        # One exit, at the bottom (D7): nothing to close at the top.
+        expect(page.locator(".modal-header button")).to_have_count(0)
+        expect(page.locator(".modal-footer .modal-back")).to_have_text("Close")
         expect(page.locator(".tabbar")).to_be_hidden()
         page.wait_for_timeout(400)
         page.screenshot(path=f"{OUT}/phone-page-{scheme}.png")
-        page.locator(".modal-close").click()
+        page.locator(".modal-back").click()
         expect(modal).to_have_count(0)
         page.keyboard.press("m")
         expect(page.locator(".popover.sheet .sheet-title")).to_have_text("Move to")
         page.wait_for_timeout(400)
         page.screenshot(path=f"{OUT}/phone-sheet-{scheme}.png")
+        expect(page.locator(".popover.sheet .sheet-head button")).to_have_count(0)
+        expect(page.locator(".popover.sheet .menu-hint").first).to_be_hidden()
+        page.locator(".popover.sheet .sheet-foot .button").click()
+        expect(page.locator(".popover.sheet")).to_have_count(0)
         ctx.close()
 
 

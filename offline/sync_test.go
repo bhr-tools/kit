@@ -2,6 +2,7 @@ package offline
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -29,6 +30,8 @@ func setup(t *testing.T) (http.Handler, *[]string) {
 			switch {
 			case op.Type == "item.missing":
 				return httpx.ErrNotFound
+			case op.Type == "item.broken":
+				return errors.New("disk on fire")
 			case x.Name == "":
 				return httpx.Invalid("A name is needed")
 			}
@@ -101,5 +104,26 @@ func TestTooManyOps(t *testing.T) {
 	}
 	if rec, _ := post(h, `{"ops":[`+strings.Join(ops, ",")+`]}`); rec.Code != 400 {
 		t.Fatalf("got %d", rec.Code)
+	}
+}
+
+// A change failing with an internal error fails its batch, then is refused
+// after maxTries so the changes queued after it still go through.
+func TestBrokenOpDoesNotBlockQueue(t *testing.T) {
+	h, items := setup(t)
+	batch := `{"ops":[
+		{"id":"` + id1 + `","type":"item.broken","args":{"name":"x"}},
+		{"id":"` + id2 + `","type":"item.add","args":{"name":"milk"}}]}`
+	for i := 1; i < maxTries; i++ {
+		if rec, _ := post(h, batch); rec.Code != http.StatusInternalServerError {
+			t.Fatalf("try %d: code %d", i, rec.Code)
+		}
+	}
+	rec, res := post(h, batch)
+	if rec.Code != 200 || len(res.Results) != 2 || res.Results[0].Status != "invalid" || res.Results[1].Status != "ok" {
+		t.Fatalf("%d %+v", rec.Code, res.Results)
+	}
+	if len(*items) != 1 {
+		t.Fatalf("items %v", *items)
 	}
 }
